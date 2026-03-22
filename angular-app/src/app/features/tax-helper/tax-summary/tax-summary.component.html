@@ -1,0 +1,65 @@
+<aside class="panel summary-panel">
+  <div class="summary-head">
+    <span>Total estime deductible</span>
+    <strong class="mono">{{ formatAmount(summary.totals.deductibleRealExpenses) }}</strong>
+    <p>Estimation des frais reels pour {{ summary.year }}</p>
+  </div>
+
+  <div class="section-block">
+    <h3 class="section-title">Comparaison</h3>
+    <div class="mini-grid">
+      <div class="summary-item"><span>Frais reels bruts</span><strong class="mono">{{ formatAmount(summary.totals.grossRealExpenses) }}</strong></div>
+      <div class="summary-item"><span>Remboursements employeur</span><strong class="mono">{{ formatAmount(summary.totals.employerReimbursements) }}</strong></div>
+      <div class="summary-item"><span>Deduction forfaitaire 10 %</span><strong class="mono">{{ formatAmount(summary.totals.standardDeduction) }}</strong></div>
+      <div class="summary-item"><span>Ecart estime</span><strong class="mono">{{ formatAmount(summary.totals.difference) }}</strong></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3 class="section-title">Par categorie</h3>
+    <div class="summary-grid">
+      <div class="summary-item"><span>Transport total</span><strong class="mono">{{ formatAmount(summary.breakdown.transport) }}</strong></div>
+      <div class="summary-item"><span>Dont bareme kilometrique</span><strong class="mono">{{ formatAmount(summary.breakdown.mileageScale) }}</strong></div>
+      <div class="summary-item"><span>Transport en commun</span><strong class="mono">{{ formatAmount(summary.breakdown.publicTransport) }}</strong></div>
+      <div class="summary-item"><span>Repas</span><strong class="mono">{{ formatAmount(summary.breakdown.meals) }}</strong></div>
+      <div class="summary-item"><span>Teletravail</span><strong class="mono">{{ formatAmount(summary.breakdown.telework) }}</strong></div>
+      <div class="summary-item"><span>Materiel</span><strong class="mono">{{ formatAmount(summary.breakdown.equipment) }}</strong></div>
+      <div class="summary-item"><span>Formation</span><strong class="mono">{{ formatAmount(summary.breakdown.training) }}</strong></div>
+      <div class="summary-item"><span>Telephone / internet</span><strong class="mono">{{ formatAmount(summary.breakdown.phoneInternet) }}</strong></div>
+      <div class="summary-item"><span>Autres frais</span><strong class="mono">{{ formatAmount(summary.breakdown.other) }}</strong></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3 class="section-title">Recommendation</h3>
+    <div class="recommendation">
+      <strong>Option estimee : {{ summary.recommendation.preferredMethod }}</strong>
+      <p class="helper">{{ summary.recommendation.message }}</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3 class="section-title">Aide a la declaration</h3>
+    <ul class="guide-list">
+      @if (summary.declarationGuide.length) {
+        @for (item of summary.declarationGuide; track item.section) {
+          <li>
+            <strong>{{ item.section }}</strong> : {{ formatAmount(item.amount) }}<br>
+            {{ item.note }}
+          </li>
+        }
+      } @else {
+        <li class="empty">Les categories utiles a declarer apparaitront ici apres calcul.</li>
+      }
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <h3 class="section-title">Rappels et hypotheses</h3>
+    <ul class="note-list">
+      @for (note of summary.notes; track note) {
+        <li>{{ note }}</li>
+      }
+    </ul>
+  </div>
+</aside>

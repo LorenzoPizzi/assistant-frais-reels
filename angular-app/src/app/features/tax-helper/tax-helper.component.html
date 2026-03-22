@@ -1,0 +1,25 @@
+<div class="page">
+  <header class="hero">
+    <p class="eyebrow">Assistant declaration revenus</p>
+    <h1>Preparer une declaration plus complete des frais reels</h1>
+    <p>
+      Cette application Angular regroupe les principaux postes annuels utiles a une declaration
+      de frais reels, compare le resultat a la deduction forfaitaire et aide a preparer les justificatifs.
+    </p>
+  </header>
+
+  <div class="layout">
+    <app-tax-form
+      [form]="form"
+      [statusMessage]="statusMessage"
+      [statusType]="statusType"
+      [saveMessage]="saveMessage"
+      [isVehiclePowerDisabled]="isVehiclePowerDisabled"
+      [supportedYear]="supportedYear"
+      (submitted)="submit()"
+      (resetRequested)="resetForm()"
+    />
+
+    <app-tax-summary [summary]="summary" />
+  </div>
+</div>

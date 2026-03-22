@@ -1,0 +1,136 @@
+<section class="panel form-panel">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="section-block">
+      <h2 class="section-title">Profil et comparaison</h2>
+      <p class="helper">
+        Cette version applique actuellement les regles fiscales connues pour les revenus {{ supportedYear }}.
+      </p>
+      <div class="grid">
+        <div class="field">
+          <label for="year">Annee de depense</label>
+          <select id="year" formControlName="year">
+            <option [value]="supportedYear">{{ supportedYear }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="salaryAmount">Salaire imposable annuel</label>
+          <input id="salaryAmount" type="number" min="0" step="0.01" formControlName="salaryAmount">
+        </div>
+        <div class="field field-wide">
+          <label for="employerReimbursements">Remboursements ou allocations employeur deja percus</label>
+          <input id="employerReimbursements" type="number" min="0" step="0.01" formControlName="employerReimbursements">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-title">Transport et bareme kilometrique</h2>
+      <p class="helper">
+        Le bareme fiscal officiel s'applique au kilometrage professionnel annuel. Peages, parking et interets d'emprunt peuvent s'ajouter.
+      </p>
+      <div class="grid">
+        <div class="field">
+          <label for="vehicleType">Type de vehicule</label>
+          <select id="vehicleType" formControlName="vehicleType">
+            <option value="none">Aucun vehicule personnel</option>
+            <option value="automobile">Automobile</option>
+            <option value="motorcycle">Deux-roues &gt; 50 cm3</option>
+            <option value="moped">Cyclomoteur &lt;= 50 cm3</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vehicleEnergy">Motorisation</label>
+          <select id="vehicleEnergy" formControlName="vehicleEnergy">
+            <option value="thermal">Thermique / hybride / hydrogene</option>
+            <option value="electric">100 % electrique</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vehiclePower">Puissance administrative (CV)</label>
+          <input id="vehiclePower" type="number" min="1" max="12" step="1" formControlName="vehiclePower" [disabled]="isVehiclePowerDisabled">
+        </div>
+        <div class="field">
+          <label for="professionalKm">Kilometrage professionnel annuel</label>
+          <input id="professionalKm" type="number" min="0" step="1" formControlName="professionalKm">
+        </div>
+        <div class="field">
+          <label for="tollsCost">Peages</label>
+          <input id="tollsCost" type="number" min="0" step="0.01" formControlName="tollsCost">
+        </div>
+        <div class="field">
+          <label for="parkingCost">Parking / stationnement</label>
+          <input id="parkingCost" type="number" min="0" step="0.01" formControlName="parkingCost">
+        </div>
+        <div class="field">
+          <label for="loanInterestCost">Interets d'emprunt proratises</label>
+          <input id="loanInterestCost" type="number" min="0" step="0.01" formControlName="loanInterestCost">
+        </div>
+        <div class="field">
+          <label for="publicTransportCost">Abonnements transport en commun restants a charge</label>
+          <input id="publicTransportCost" type="number" min="0" step="0.01" formControlName="publicTransportCost">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-title">Repas et teletravail</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="mealCount">Nombre de repas concernes</label>
+          <input id="mealCount" type="number" min="0" step="1" formControlName="mealCount">
+        </div>
+        <div class="field">
+          <label for="mealCost">Cout moyen d'un repas</label>
+          <input id="mealCost" type="number" min="0" step="0.01" formControlName="mealCost">
+        </div>
+        <div class="field">
+          <label for="employerMealContribution">Participation employeur par repas</label>
+          <input id="employerMealContribution" type="number" min="0" step="0.01" formControlName="employerMealContribution">
+        </div>
+        <div class="field">
+          <label for="teleworkDays">Jours de teletravail</label>
+          <input id="teleworkDays" type="number" min="0" step="1" formControlName="teleworkDays">
+        </div>
+        <div class="field field-wide">
+          <label for="teleworkCostPerDay">Cout estime par jour de teletravail</label>
+          <input id="teleworkCostPerDay" type="number" min="0" step="0.01" formControlName="teleworkCostPerDay">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="section-title">Materiel, communications et autres frais</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="equipmentCost">Materiel et fournitures</label>
+          <input id="equipmentCost" type="number" min="0" step="0.01" formControlName="equipmentCost">
+        </div>
+        <div class="field">
+          <label for="trainingCost">Formation et documentation</label>
+          <input id="trainingCost" type="number" min="0" step="0.01" formControlName="trainingCost">
+        </div>
+        <div class="field">
+          <label for="phoneInternetCost">Telephone et internet</label>
+          <input id="phoneInternetCost" type="number" min="0" step="0.01" formControlName="phoneInternetCost">
+        </div>
+        <div class="field">
+          <label for="otherCost">Autres frais professionnels</label>
+          <input id="otherCost" type="number" min="0" step="0.01" formControlName="otherCost">
+        </div>
+        <div class="field field-wide">
+          <label for="notes">Notes et justificatifs a preparer</label>
+          <textarea id="notes" formControlName="notes" placeholder="Motif d'eloignement, details repas, abonnements, justificatifs a conserver..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit">Calculer l'estimation</button>
+      <button class="secondary" type="button" (click)="onReset()">Effacer le brouillon</button>
+      <span class="saved-badge">{{ saveMessage }}</span>
+    </div>
+    <p class="status" [class.status-success]="statusType === 'success'" [class.status-error]="statusType === 'error'" [class.status-warning]="statusType === 'warning'">
+      {{ statusMessage }}
+    </p>
+  </form>
+</section>

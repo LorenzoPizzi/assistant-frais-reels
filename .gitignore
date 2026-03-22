@@ -1,0 +1,17 @@
+node_modules/
+npm-debug.log*
+*.log
+
+angular-app/node_modules/
+angular-app/dist/
+angular-app/.angular/
+coverage/
+angular-app/coverage/
+angular-app/.vscode/
+
+.DS_Store
+Thumbs.db
+.idea/
+.env
+.env.*
+AGENTS.md

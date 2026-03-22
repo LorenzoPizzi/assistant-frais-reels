@@ -1,0 +1,84 @@
+.summary-panel {
+  padding: 1.4rem;
+}
+
+.summary-head {
+  padding: 1.2rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(33, 101, 79, 0.12), rgba(255, 255, 255, 0.78));
+  border: 1px solid rgba(33, 101, 79, 0.14);
+}
+
+.summary-head strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  color: var(--success);
+}
+
+.section-block + .section-block {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.summary-grid,
+.mini-grid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(91, 103, 115, 0.12);
+}
+
+.summary-item span:first-child,
+.helper,
+.empty {
+  color: var(--muted);
+}
+
+.summary-item strong {
+  text-align: right;
+}
+
+.recommendation {
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(154, 67, 39, 0.07);
+  border: 1px solid rgba(154, 67, 39, 0.12);
+}
+
+.guide-list,
+.note-list {
+  padding-left: 1.1rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.guide-list li,
+.note-list li {
+  margin-top: 0.55rem;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .summary-panel {
+    padding: 1.2rem;
+  }
+}
